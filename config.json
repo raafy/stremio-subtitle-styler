@@ -1,11 +1,16 @@
 {
   "style": {
+    "fontFamily": "Arial",
     "fontSize": 100,
     "fontColor": "#ffffff",
-    "fontFamily": "Arial",
+    "backgroundColor": "rgba(0,0,0,0.75)",
     "bold": false,
     "italic": false,
-    "backgroundColor": "rgba(0,0,0,0.75)",
+    "uppercase": false,
+    "letterSpacing": 0,
+    "lineHeight": 1.4,
+    "textTransform": "none",
+    "opacity": 100,
     "outlineColor": "#000000",
     "outlineWidth": 1,
     "shadowColor": "rgba(0,0,0,0.5)",
@@ -13,17 +18,21 @@
     "shadowOffsetY": 2,
     "shadowBlur": 2,
     "position": "bottom",
-    "verticalMargin": 5
+    "verticalMargin": 5,
+    "align": "center",
+    "horizontalPadding": 20
   },
   "timing": {
     "offsetMs": 0,
-    "speed": 1
+    "speed": 1.0
   },
   "encoding": {
     "autoDetect": true,
     "forceEncoding": null
   },
   "format": {
-    "convertTo": "vtt"
-  }
+    "convertTo": "vtt",
+    "stripFormatting": false
+  },
+  "customFonts": []
 }

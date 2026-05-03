@@ -5,252 +5,1248 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Subtitle Styler — Configuration</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; }
-.container { max-width: 800px; margin: 0 auto; padding: 24px; }
-h1 { text-align: center; font-size: 28px; margin-bottom: 8px; color: #e94560; }
-.subtitle { text-align: center; color: #888; margin-bottom: 32px; font-size: 14px; }
-.section { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid #0f3460; }
-.section h2 { font-size: 18px; margin-bottom: 16px; color: #e94560; display: flex; align-items: center; gap: 8px; }
-.section h2 .icon { font-size: 20px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field.full { grid-column: 1 / -1; }
-.field label { font-size: 13px; color: #aaa; font-weight: 500; }
-.field input[type="number"], .field input[type="text"], .field select, .field input[type="color"] {
-    background: #0f3460; border: 1px solid #1a4080; border-radius: 8px; padding: 10px 12px;
-    color: #e0e0e0; font-size: 14px; outline: none; transition: border-color 0.2s;
+:root {
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: #16213e;
+    --bg-input: #0f3460;
+    --border-color: #1a4080;
+    --accent: #e94560;
+    --accent-hover: #c73652;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    --text-muted: #6b6b7b;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 20px rgba(233,69,96,0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.field input:focus, .field select:focus { border-color: #e94560; }
-.field input[type="color"] { height: 42px; cursor: pointer; padding: 4px; }
-.field input[type="range"] { width: 100%; accent-color: #e94560; }
-.range-value { font-size: 12px; color: #e94560; font-weight: 600; }
-.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
-.toggle-row label { font-size: 14px; color: #ccc; }
-.toggle { position: relative; width: 48px; height: 26px; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.logo-icon {
+    font-size: 36px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #fff, var(--accent));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tab:hover {
+    background: var(--bg-input);
+    border-color: var(--accent);
+}
+
+.tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+}
+
+.tab .icon { font-size: 16px; }
+
+/* Sections */
+.section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 20px;
+    margin-bottom: 24px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Card */
+.card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: var(--border-color);
+    transform: translateY(-2px);
+}
+
+/* Grid Layouts */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.full { grid-column: 1 / -1; }
+
+/* Fields */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.field label .hint {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(233,69,96,0.15);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0a0b0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+/* Color Picker */
+.color-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+input[type="color"] {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 2px;
+    background: var(--bg-input);
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border-radius: 6px; border: none; }
+
+.color-text {
+    flex: 1;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+/* Range Slider */
+.range-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.range-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.range-value {
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-input);
+    border-radius: 3px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(233,69,96,0.4);
+    transition: var(--transition);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(233,69,96,0.5);
+}
+
+/* Toggle Switch */
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.toggle {
+    position: relative;
+    width: 52px;
+    height: 28px;
+}
+
 .toggle input { opacity: 0; width: 0; height: 0; }
-.toggle .slider { position: absolute; inset: 0; background: #0f3460; border-radius: 26px; cursor: pointer; transition: 0.3s; }
-.toggle .slider:before { content: ''; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #e0e0e0; border-radius: 50%; transition: 0.3s; }
-.toggle input:checked + .slider { background: #e94560; }
-.toggle input:checked + .slider:before { transform: translateX(22px); }
-.preview-box { background: #000; border-radius: 8px; padding: 40px 20px; text-align: center; margin-top: 16px; position: relative; min-height: 120px; display: flex; align-items: flex-end; justify-content: center; }
-.preview-text { padding: 4px 12px; border-radius: 4px; line-height: 1.4; }
-.btn-row { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
-.btn { padding: 12px 32px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-.btn-primary { background: #e94560; color: #fff; }
-.btn-primary:hover { background: #c73652; }
-.btn-secondary { background: #0f3460; color: #e0e0e0; border: 1px solid #1a4080; }
-.btn-secondary:hover { background: #1a4080; }
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #e94560; color: #fff; padding: 12px 24px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-.toast.show { opacity: 1; }
+
+.toggle .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-input);
+    border-radius: 28px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.toggle .slider:before {
+    content: '';
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 2px;
+    bottom: 2px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.toggle input:checked + .slider {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.toggle input:checked + .slider:before {
+    transform: translateX(24px);
+    background: #fff;
+}
+
+/* Font Family Select with OptGroups */
+optgroup {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+option {
+    background: var(--bg-input);
+    padding: 8px;
+}
+
+/* Custom Fonts Section */
+.custom-fonts {
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.custom-fonts h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+.font-upload {
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    background: rgba(15, 52, 96, 0.3);
+}
+
+.font-upload:hover {
+    border-color: var(--accent);
+    background: rgba(233, 69, 96, 0.05);
+}
+
+.font-upload.dragover {
+    border-color: var(--accent);
+    background: rgba(233, 69, 96, 0.1);
+    transform: scale(1.02);
+}
+
+.font-upload-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.font-upload-text {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.font-upload-hint {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.font-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.font-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg-input);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.font-item:hover {
+    border-color: var(--accent);
+}
+
+.font-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.font-preview {
+    font-size: 18px;
+    color: var(--accent);
+}
+
+.font-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.font-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.font-delete {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: var(--transition);
+    font-size: 16px;
+}
+
+.font-delete:hover {
+    background: rgba(233, 69, 96, 0.1);
+    color: var(--accent);
+}
+
+/* Preview Section */
+.preview-container {
+    position: sticky;
+    top: 20px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.preview-title {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.preview-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.preview-action {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.preview-action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.preview-box {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+    border-radius: 12px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.preview-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='none' stroke='%231a4080' stroke-width='0.5'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.preview-content {
+    padding: 20px;
+    text-align: center;
+    z-index: 1;
+}
+
+.preview-text {
+    display: block;
+    line-height: 1.6;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.preview-text.second {
+    opacity: 0.7;
+    margin-top: 8px;
+}
+
+.preview-bg-selector {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    justify-content: center;
+}
+
+.bg-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    position: relative;
+}
+
+.bg-option:hover { transform: scale(1.1); }
+
+.bg-option.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(233,69,96,0.3);
+}
+
+/* Buttons */
+.btn-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+/* Toast Notification */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+}
+
+.toast {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent);
+    color: var(--text-primary);
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-md);
+    animation: slideIn 0.3s ease;
+    max-width: 320px;
+}
+
+.toast.success { border-left-color: #22c55e; }
+.toast.error { border-left-color: #ef4444; }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toast.fade-out {
+    animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .tabs { justify-content: flex-start; overflow-x: auto; padding-bottom: 8px; }
+    .tab { white-space: nowrap; }
+    .container { padding: 16px; }
+}
+
+/* Subtitle Animation Preview */
+@keyframes subtitleFade {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.preview-text.animate {
+    animation: subtitleFade 3s ease-in-out infinite;
+}
 </style>
 </head>
 <body>
 <div class="container">
-    <h1>🎬 Subtitle Styler</h1>
-    <p class="subtitle">Full subtitle customization for Stremio</p>
-
-    <div class="section">
-        <h2><span class="icon">🎨</span> Font &amp; Text Style</h2>
-        <div class="grid">
-            <div class="field">
-                <label>Font Size (%)</label>
-                <input type="range" id="fontSize" min="50" max="200" value="100">
-                <span class="range-value" id="fontSizeVal">100%</span>
-            </div>
-            <div class="field">
-                <label>Font Family</label>
-                <select id="fontFamily">
-                    <option value="Arial">Arial</option>
-                    <option value="Helvetica">Helvetica</option>
-                    <option value="Verdana">Verdana</option>
-                    <option value="Tahoma">Tahoma</option>
-                    <option value="Trebuchet MS">Trebuchet MS</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Times New Roman">Times New Roman</option>
-                    <option value="Courier New">Courier New</option>
-                    <option value="Impact">Impact</option>
-                    <option value="Comic Sans MS">Comic Sans MS</option>
-                </select>
-            </div>
-            <div class="field">
-                <label>Font Color</label>
-                <input type="color" id="fontColor" value="#ffffff">
-            </div>
-            <div class="field">
-                <label>Background Color</label>
-                <input type="text" id="backgroundColor" value="rgba(0,0,0,0.75)" placeholder="rgba(0,0,0,0.75)">
-            </div>
-            <div class="toggle-row">
-                <label>Bold</label>
-                <label class="toggle"><input type="checkbox" id="bold"><span class="slider"></span></label>
-            </div>
-            <div class="toggle-row">
-                <label>Italic</label>
-                <label class="toggle"><input type="checkbox" id="italic"><span class="slider"></span></label>
-            </div>
+    <div class="header">
+        <div class="logo">
+            <span class="logo-icon">🎬</span>
+            <h1>Subtitle Styler</h1>
         </div>
+        <p class="subtitle">Professional subtitle customization for Stremio with custom font support</p>
     </div>
 
-    <div class="section">
-        <h2><span class="icon">✨</span> Outline &amp; Shadow</h2>
-        <div class="grid">
-            <div class="field">
-                <label>Outline Color</label>
-                <input type="color" id="outlineColor" value="#000000">
+    <nav class="tabs">
+        <button class="tab active" data-tab="typography"><span class="icon">🎨</span> Typography</button>
+        <button class="tab" data-tab="effects"><span class="icon">✨</span> Effects</button>
+        <button class="tab" data-tab="position"><span class="icon">📐</span> Position</button>
+        <button class="tab" data-tab="timing"><span class="icon">⏱️</span> Timing</button>
+        <button class="tab" data-tab="advanced"><span class="icon">⚙️</span> Advanced</button>
+    </nav>
+
+    <div class="grid-2" style="align-items: start;">
+        <div class="settings-panel">
+            <!-- Typography Tab -->
+            <div id="typography" class="section active">
+                <div class="card">
+                    <h2 class="section-title"><span>🎨</span> Font Family</h2>
+                    <div class="field full">
+                        <label>Choose Font</label>
+                        <select id="fontFamily">
+                            <optgroup label="System Sans-Serif">
+                                <option value="Arial">Arial (Universal)</option>
+                                <option value="Helvetica">Helvetica (Clean, macOS)</option>
+                                <option value="Verdana">Verdana (Readable)</option>
+                                <option value="Tahoma">Tahoma (UI Font)</option>
+                                <option value="Trebuchet MS">Trebuchet MS (Modern)</option>
+                                <option value="Segoe UI">Segoe UI (Windows)</option>
+                                <option value="Roboto">Roboto (Android/Material)</option>
+                                <option value="Open Sans">Open Sans (Web Popular)</option>
+                                <option value="Noto Sans">Noto Sans (Google)</option>
+                                <option value="system-ui">System Default</option>
+                            </optgroup>
+                            <optgroup label="System Serif">
+                                <option value="Georgia">Georgia (Elegant)</option>
+                                <option value="Times New Roman">Times New Roman (Classic)</option>
+                                <option value="Palatino Linotype">Palatino (Book-style)</option>
+                                <option value="Garamond">Garamond (Professional)</option>
+                                <option value="Baskerville">Baskerville (Refined)</option>
+                            </optgroup>
+                            <optgroup label="Monospace">
+                                <option value="Courier New">Courier New (Typewriter)</option>
+                                <option value="Consolas">Consolas (Code, Windows)</option>
+                                <option value="Monaco">Monaco (macOS Code)</option>
+                                <option value="Lucida Console">Lucida Console</option>
+                            </optgroup>
+                            <optgroup label="Display & Decorative">
+                                <option value="Impact">Impact (Bold, Compact)</option>
+                                <option value="Comic Sans MS">Comic Sans MS (Casual)</option>
+                                <option value="Franklin Gothic">Franklin Gothic (Bold)</option>
+                                <option value="Arial Black">Arial Black (Heavy)</option>
+                                <option value="Bebas Neue">Bebas Neue (Cinematic)</option>
+                                <option value="Montserrat">Montserrat (Modern Sans)</option>
+                                <option value="Poppins">Poppins (Geometric)</option>
+                                <option value="Lato">Lato (Friendly)</option>
+                                <option value="Oswald">Oswald (Condensed)</option>
+                                <option value="Raleway">Raleway (Elegant)</option>
+                            </optgroup>
+                            <optgroup label="Cinematic & Subtitle Fonts">
+                                <option value="Netflix Sans">Netflix Sans (Streaming)</option>
+                                <option value="Amazon Ember">Amazon Ember (Prime)</option>
+                                <option value="Apple SF Pro">SF Pro (Apple TV)</option>
+                                <option value="DIN">DIN (German Standard)</option>
+                                <option value="Helvetica Neue">Helvetica Neue (iOS)</option>
+                                <option value="Roboto Condensed">Roboto Condensed (Compact)</option>
+                                <option value="Ubuntu">Ubuntu (Linux)</option>
+                                <option value="Clear Sans">Clear Sans (Intel)</option>
+                                <option value="Fira Sans">Fira Sans (Mozilla)</option>
+                                <option value="Source Sans Pro">Source Sans Pro (Adobe)</option>
+                            </optgroup>
+                            <optgroup label="Asian & CJK">
+                                <option value="Noto Sans CJK">Noto Sans CJK (Universal Asian)</option>
+                                <option value="Noto Sans JP">Noto Sans JP (Japanese)</option>
+                                <option value="Noto Sans KR">Noto Sans KR (Korean)</option>
+                                <option value="Noto Sans SC">Noto Sans SC (Simplified Chinese)</option>
+                                <option value="Noto Sans TC">Noto Sans TC (Traditional Chinese)</option>
+                                <option value="Yu Gothic">Yu Gothic (Japanese)</option>
+                                <option value="Meiryo">Meiryo (Windows Japanese)</option>
+                                <option value="MS Gothic">MS Gothic (Japanese Mono)</option>
+                                <option value="Malgun Gothic">Malgun Gothic (Korean)</option>
+                                <option value="SimHei">SimHei (Chinese Sans)</option>
+                                <option value="SimSun">SimSun (Chinese Serif)</option>
+                                <option value="PingFang SC">PingFang SC (Apple Chinese)</option>
+                                <option value="Hiragino Sans">Hiragino Sans (Apple Japanese)</option>
+                            </optgroup>
+                            <optgroup label="Arabic & Hebrew">
+                                <option value="Noto Sans Arabic">Noto Sans Arabic</option>
+                                <option value="Noto Sans Hebrew">Noto Sans Hebrew</option>
+                                <option value="Tahoma (Arabic)">Tahoma (Arabic Support)</option>
+                                <option value="Arial Unicode MS">Arial Unicode MS</option>
+                            </optgroup>
+                            <optgroup label="Custom Fonts">
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="custom-fonts">
+                        <h3>📝 Custom Fonts</h3>
+                        <div class="font-upload" id="fontUpload">
+                            <div class="font-upload-icon">📁</div>
+                            <div class="font-upload-text">Drop font files here or click to upload</div>
+                            <div class="font-upload-hint">Supports TTF, OTF, WOFF, WOFF2 (max 10MB)</div>
+                            <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" multiple style="display: none;">
+                        </div>
+                        <div class="font-list" id="customFontList"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title"><span>📏</span> Text Styling</h2>
+                    <div class="grid-2">
+                        <div class="field range-field full">
+                            <div class="range-header">
+                                <label>Font Size</label>
+                                <span class="range-value" id="fontSizeVal">100%</span>
+                            </div>
+                            <input type="range" id="fontSize" min="50" max="200" value="100">
+                        </div>
+
+                        <div class="field">
+                            <label>Font Color</label>
+                            <div class="color-wrapper">
+                                <input type="color" id="fontColor" value="#ffffff">
+                                <input type="text" class="color-text" id="fontColorText" value="#ffffff">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>Background <span class="hint">supports opacity</span></label>
+                            <div class="color-wrapper">
+                                <input type="color" id="backgroundColor" value="#000000">
+                                <input type="text" class="color-text" id="backgroundColorText" value="rgba(0,0,0,0.75)" placeholder="rgba(0,0,0,0.75)">
+                            </div>
+                        </div>
+
+                        <div class="toggle-row full">
+                            <span class="toggle-label">🅱️ Bold Text</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="bold">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row full">
+                            <span class="toggle-label">𝑰 Italic Text</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="italic">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row full">
+                            <span class="toggle-label">🔠 All Caps</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="uppercase">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="field">
-                <label>Outline Width (px)</label>
-                <input type="number" id="outlineWidth" min="0" max="10" value="1">
+
+            <!-- Effects Tab -->
+            <div id="effects" class="section">
+                <div class="card">
+                    <h2 class="section-title"><span>🔲</span> Outline</h2>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Outline Color</label>
+                            <div class="color-wrapper">
+                                <input type="color" id="outlineColor" value="#000000">
+                                <input type="text" class="color-text" id="outlineColorText" value="#000000">
+                            </div>
+                        </div>
+                        <div class="field range-field">
+                            <div class="range-header">
+                                <label>Outline Width</label>
+                                <span class="range-value" id="outlineWidthVal">1px</span>
+                            </div>
+                            <input type="range" id="outlineWidth" min="0" max="10" value="1" step="0.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title"><span>👤</span> Shadow</h2>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Shadow Color <span class="hint">with opacity</span></label>
+                            <div class="color-wrapper">
+                                <input type="color" id="shadowColor" value="#000000">
+                                <input type="text" class="color-text" id="shadowColorText" value="rgba(0,0,0,0.5)" placeholder="rgba(0,0,0,0.5)">
+                            </div>
+                        </div>
+                        <div class="field range-field">
+                            <div class="range-header">
+                                <label>Horizontal Offset</label>
+                                <span class="range-value" id="shadowOffsetXVal">2px</span>
+                            </div>
+                            <input type="range" id="shadowOffsetX" min="-20" max="20" value="2">
+                        </div>
+                        <div class="field range-field">
+                            <div class="range-header">
+                                <label>Vertical Offset</label>
+                                <span class="range-value" id="shadowOffsetYVal">2px</span>
+                            </div>
+                            <input type="range" id="shadowOffsetY" min="-20" max="20" value="2">
+                        </div>
+                        <div class="field range-field">
+                            <div class="range-header">
+                                <label>Blur Radius</label>
+                                <span class="range-value" id="shadowBlurVal">2px</span>
+                            </div>
+                            <input type="range" id="shadowBlur" min="0" max="30" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title"><span>🎭</span> Text Effects</h2>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Letter Spacing</label>
+                            <input type="number" id="letterSpacing" value="0" min="-5" max="20" step="0.5">
+                        </div>
+                        <div class="field">
+                            <label>Line Height</label>
+                            <input type="number" id="lineHeight" value="1.4" min="0.8" max="3" step="0.1">
+                        </div>
+                        <div class="field">
+                            <label>Text Transform</label>
+                            <select id="textTransform">
+                                <option value="none">None</option>
+                                <option value="uppercase">UPPERCASE</option>
+                                <option value="lowercase">lowercase</option>
+                                <option value="capitalize">Capitalize</option>
+                            </select>
+                        </div>
+                        <div class="field range-field">
+                            <div class="range-header">
+                                <label>Opacity</label>
+                                <span class="range-value" id="opacityVal">100%</span>
+                            </div>
+                            <input type="range" id="opacity" min="10" max="100" value="100">
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="field">
-                <label>Shadow Color</label>
-                <input type="text" id="shadowColor" value="rgba(0,0,0,0.5)" placeholder="rgba(0,0,0,0.5)">
+
+            <!-- Position Tab -->
+            <div id="position" class="section">
+                <div class="card">
+                    <h2 class="section-title"><span>📍</span> Vertical Position</h2>
+                    <div class="field full">
+                        <label>Position</label>
+                        <select id="position">
+                            <option value="top">Top (10% from top)</option>
+                            <option value="top-center">Top Center</option>
+                            <option value="middle">Middle / Center</option>
+                            <option value="bottom-center">Bottom Center</option>
+                            <option value="bottom" selected>Bottom (Default)</option>
+                        </select>
+                    </div>
+                    <div class="field range-field full">
+                        <div class="range-header">
+                            <label>Vertical Margin <span class="hint">distance from edge</span></label>
+                            <span class="range-value" id="verticalMarginVal">5%</span>
+                        </div>
+                        <input type="range" id="verticalMargin" min="0" max="50" value="5">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title"><span>↔️</span> Alignment</h2>
+                    <div class="field full">
+                        <label>Horizontal Alignment</label>
+                        <select id="align">
+                            <option value="left">Left</option>
+                            <option value="center" selected>Center</option>
+                            <option value="right">Right</option>
+                        </select>
+                    </div>
+                    <div class="field range-field full">
+                        <div class="range-header">
+                            <label>Horizontal Padding</label>
+                            <span class="range-value" id="horizontalPaddingVal">20px</span>
+                        </div>
+                        <input type="range" id="horizontalPadding" min="0" max="100" value="20">
+                    </div>
+                </div>
             </div>
-            <div class="field">
-                <label>Shadow Offset X (px)</label>
-                <input type="number" id="shadowOffsetX" min="0" max="20" value="2">
+
+            <!-- Timing Tab -->
+            <div id="timing" class="section">
+                <div class="card">
+                    <h2 class="section-title"><span>⏰</span> Timing Adjustments</h2>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Offset (milliseconds)</label>
+                            <input type="number" id="offsetMs" value="0" step="100" placeholder="positive = later">
+                            <small style="color: var(--text-muted);">Positive = delay, Negative = earlier</small>
+                        </div>
+                        <div class="field">
+                            <label>Speed Multiplier</label>
+                            <input type="number" id="speed" value="1.0" min="0.5" max="2.0" step="0.05">
+                            <small style="color: var(--text-muted);">1.0 = normal, 0.5 = half speed, 2.0 = double</small>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="field">
-                <label>Shadow Offset Y (px)</label>
-                <input type="number" id="shadowOffsetY" min="0" max="20" value="2">
+
+            <!-- Advanced Tab -->
+            <div id="advanced" class="section">
+                <div class="card">
+                    <h2 class="section-title"><span>🔤</span> Encoding</h2>
+                    <div class="toggle-row full">
+                        <span class="toggle-label">🔍 Auto-detect Character Encoding</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="autoDetect" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="field full" style="margin-top: 12px;">
+                        <label>Force Specific Encoding <span class="hint">leave empty for auto-detect</span></label>
+                        <input type="text" id="forceEncoding" placeholder="e.g. windows-1252, iso-8859-1, shift_jis, big5">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title"><span>📄</span> Format Conversion</h2>
+                    <div class="field full">
+                        <label>Output Format</label>
+                        <select id="convertTo">
+                            <option value="vtt" selected>WebVTT (.vtt) — Recommended</option>
+                            <option value="srt">SubRip (.srt) — Universal</option>
+                            <option value="ass">Advanced SubStation Alpha (.ass) — Styled</option>
+                        </select>
+                    </div>
+                    <div class="toggle-row full" style="margin-top: 12px;">
+                        <span class="toggle-label">🗜️ Strip Formatting Tags</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="stripFormatting">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
             </div>
-            <div class="field">
-                <label>Shadow Blur (px)</label>
-                <input type="number" id="shadowBlur" min="0" max="20" value="2">
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="resetConfig()">
+                    <span>↺</span> Reset to Defaults
+                </button>
+                <button class="btn btn-primary" onclick="saveConfig()">
+                    <span>💾</span> Save Configuration
+                </button>
             </div>
         </div>
-    </div>
 
-    <div class="section">
-        <h2><span class="icon">📐</span> Position</h2>
-        <div class="grid">
-            <div class="field">
-                <label>Vertical Position</label>
-                <select id="position">
-                    <option value="top">Top</option>
-                    <option value="middle">Middle</option>
-                    <option value="bottom" selected>Bottom</option>
-                </select>
+        <!-- Preview Panel -->
+        <div class="preview-container">
+            <div class="preview-header">
+                <span class="preview-title">👁️ Live Preview</span>
+                <div class="preview-actions">
+                    <button class="preview-action" onclick="toggleAnimation()">▶️ Animate</button>
+                    <button class="preview-action" onclick="toggleSecondLine()">➕ Second Line</button>
+                </div>
             </div>
-            <div class="field">
-                <label>Vertical Margin (%)</label>
-                <input type="range" id="verticalMargin" min="0" max="30" value="5">
-                <span class="range-value" id="verticalMarginVal">5%</span>
+            <div class="preview-box" id="previewBox">
+                <div class="preview-content">
+                    <span class="preview-text" id="previewText">This is a subtitle preview</span>
+                    <span class="preview-text second" id="previewText2" style="display: none;">Second line of subtitles</span>
+                </div>
+            </div>
+            <div class="preview-bg-selector">
+                <div class="bg-option active" style="background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);" data-bg="dark" title="Dark Background"></div>
+                <div class="bg-option" style="background: linear-gradient(135deg, #2a2a4e 0%, #1a1a3e 100%);" data-bg="movie" title="Movie Scene"></div>
+                <div class="bg-option" style="background: linear-gradient(135deg, #3a1a1a 0%, #1a0a0a 100%);" data-bg="action" title="Action Scene"></div>
+                <div class="bg-option" style="background: linear-gradient(135deg, #1a3a1a 0%, #0a1a0a 100%);" data-bg="nature" title="Nature Scene"></div>
+                <div class="bg-option" style="background: linear-gradient(135deg, #f0f0f0 0%, #d0d0d0 100%);" data-bg="light" title="Light Background"></div>
             </div>
         </div>
-    </div>
-
-    <div class="section">
-        <h2><span class="icon">⏱️</span> Timing</h2>
-        <div class="grid">
-            <div class="field">
-                <label>Offset (ms) — positive = later, negative = earlier</label>
-                <input type="number" id="offsetMs" value="0" step="100">
-            </div>
-            <div class="field">
-                <label>Speed Multiplier</label>
-                <input type="number" id="speed" value="1.0" min="0.5" max="2.0" step="0.05">
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2><span class="icon">🔤</span> Encoding &amp; Format</h2>
-        <div class="grid">
-            <div class="toggle-row">
-                <label>Auto-detect Encoding</label>
-                <label class="toggle"><input type="checkbox" id="autoDetect" checked><span class="slider"></span></label>
-            </div>
-            <div class="field">
-                <label>Force Encoding (leave empty for auto)</label>
-                <input type="text" id="forceEncoding" placeholder="e.g. windows-1252, iso-8859-1">
-            </div>
-            <div class="field">
-                <label>Convert Subtitles To</label>
-                <select id="convertTo">
-                    <option value="vtt" selected>WebVTT (.vtt)</option>
-                    <option value="srt">SubRip (.srt)</option>
-                </select>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2><span class="icon">👁️</span> Preview</h2>
-        <div class="preview-box" id="previewBox">
-            <span class="preview-text" id="previewText">This is a subtitle preview</span>
-        </div>
-    </div>
-
-    <div class="btn-row">
-        <button class="btn btn-secondary" onclick="resetConfig()">Reset Defaults</button>
-        <button class="btn btn-primary" onclick="saveConfig()">Save Configuration</button>
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast-container" id="toastContainer"></div>
 
 <script>
+// Comprehensive default configuration
 const defaults = {
-    style: { fontSize: 100, fontColor: '#ffffff', fontFamily: 'Arial', bold: false, italic: false, backgroundColor: 'rgba(0,0,0,0.75)', outlineColor: '#000000', outlineWidth: 1, shadowColor: 'rgba(0,0,0,0.5)', shadowOffsetX: 2, shadowOffsetY: 2, shadowBlur: 2, position: 'bottom', verticalMargin: 5 },
+    style: {
+        fontFamily: 'Arial',
+        fontSize: 100,
+        fontColor: '#ffffff',
+        backgroundColor: 'rgba(0,0,0,0.75)',
+        bold: false,
+        italic: false,
+        uppercase: false,
+        letterSpacing: 0,
+        lineHeight: 1.4,
+        textTransform: 'none',
+        opacity: 100,
+        outlineColor: '#000000',
+        outlineWidth: 1,
+        shadowColor: 'rgba(0,0,0,0.5)',
+        shadowOffsetX: 2,
+        shadowOffsetY: 2,
+        shadowBlur: 2,
+        position: 'bottom',
+        verticalMargin: 5,
+        align: 'center',
+        horizontalPadding: 20
+    },
     timing: { offsetMs: 0, speed: 1.0 },
     encoding: { autoDetect: true, forceEncoding: null },
-    format: { convertTo: 'vtt' }
+    format: { convertTo: 'vtt', stripFormatting: false },
+    customFonts: []
 };
 
+let currentConfig = JSON.parse(JSON.stringify(defaults));
+let customFonts = [];
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+});
+
+// Load configuration
 async function loadConfig() {
     try {
         const res = await fetch('/api/config');
         const cfg = await res.json();
-        applyConfig(cfg);
-    } catch { applyConfig(defaults); }
+        currentConfig = { ...defaults, ...cfg };
+        customFonts = currentConfig.customFonts || [];
+        applyConfig(currentConfig);
+    } catch (e) {
+        console.error('Failed to load config:', e);
+        applyConfig(defaults);
+    }
 }
 
+// Apply configuration to UI
 function applyConfig(cfg) {
     const s = cfg.style;
+    
+    // Typography
+    document.getElementById('fontFamily').value = s.fontFamily;
     document.getElementById('fontSize').value = s.fontSize;
     document.getElementById('fontSizeVal').textContent = s.fontSize + '%';
-    document.getElementById('fontFamily').value = s.fontFamily;
     document.getElementById('fontColor').value = s.fontColor;
-    document.getElementById('backgroundColor').value = s.backgroundColor;
+    document.getElementById('fontColorText').value = s.fontColor;
+    document.getElementById('backgroundColor').value = rgbToHex(s.backgroundColor);
+    document.getElementById('backgroundColorText').value = s.backgroundColor;
     document.getElementById('bold').checked = s.bold;
     document.getElementById('italic').checked = s.italic;
+    document.getElementById('uppercase').checked = s.uppercase;
+    document.getElementById('letterSpacing').value = s.letterSpacing;
+    document.getElementById('lineHeight').value = s.lineHeight;
+    document.getElementById('textTransform').value = s.textTransform || 'none';
+    document.getElementById('opacity').value = s.opacity;
+    document.getElementById('opacityVal').textContent = s.opacity + '%';
+    
+    // Effects
     document.getElementById('outlineColor').value = s.outlineColor;
+    document.getElementById('outlineColorText').value = s.outlineColor;
     document.getElementById('outlineWidth').value = s.outlineWidth;
-    document.getElementById('shadowColor').value = s.shadowColor;
+    document.getElementById('outlineWidthVal').textContent = s.outlineWidth + 'px';
+    document.getElementById('shadowColor').value = rgbToHex(s.shadowColor);
+    document.getElementById('shadowColorText').value = s.shadowColor;
     document.getElementById('shadowOffsetX').value = s.shadowOffsetX;
+    document.getElementById('shadowOffsetXVal').textContent = s.shadowOffsetX + 'px';
     document.getElementById('shadowOffsetY').value = s.shadowOffsetY;
+    document.getElementById('shadowOffsetYVal').textContent = s.shadowOffsetY + 'px';
     document.getElementById('shadowBlur').value = s.shadowBlur;
+    document.getElementById('shadowBlurVal').textContent = s.shadowBlur + 'px';
+    
+    // Position
     document.getElementById('position').value = s.position;
     document.getElementById('verticalMargin').value = s.verticalMargin;
     document.getElementById('verticalMarginVal').textContent = s.verticalMargin + '%';
+    document.getElementById('align').value = s.align;
+    document.getElementById('horizontalPadding').value = s.horizontalPadding;
+    document.getElementById('horizontalPaddingVal').textContent = s.horizontalPadding + 'px';
+    
+    // Timing
     document.getElementById('offsetMs').value = cfg.timing.offsetMs;
     document.getElementById('speed').value = cfg.timing.speed;
+    
+    // Advanced
     document.getElementById('autoDetect').checked = cfg.encoding.autoDetect;
     document.getElementById('forceEncoding').value = cfg.encoding.forceEncoding || '';
     document.getElementById('convertTo').value = cfg.format.convertTo;
+    document.getElementById('stripFormatting').checked = cfg.format.stripFormatting || false;
+    
+    // Custom fonts
+    customFonts = cfg.customFonts || [];
+    updateCustomFontList();
+    updateCustomFontOptions();
+    
     updatePreview();
 }
 
+// Gather configuration from UI
 function gatherConfig() {
+    const s = {
+        fontFamily: document.getElementById('fontFamily').value,
+        fontSize: parseInt(document.getElementById('fontSize').value),
+        fontColor: document.getElementById('fontColorText').value,
+        backgroundColor: document.getElementById('backgroundColorText').value,
+        bold: document.getElementById('bold').checked,
+        italic: document.getElementById('italic').checked,
+        uppercase: document.getElementById('uppercase').checked,
+        letterSpacing: parseFloat(document.getElementById('letterSpacing').value),
+        lineHeight: parseFloat(document.getElementById('lineHeight').value),
+        textTransform: document.getElementById('textTransform').value,
+        opacity: parseInt(document.getElementById('opacity').value),
+        outlineColor: document.getElementById('outlineColorText').value,
+        outlineWidth: parseFloat(document.getElementById('outlineWidth').value),
+        shadowColor: document.getElementById('shadowColorText').value,
+        shadowOffsetX: parseInt(document.getElementById('shadowOffsetX').value),
+        shadowOffsetY: parseInt(document.getElementById('shadowOffsetY').value),
+        shadowBlur: parseInt(document.getElementById('shadowBlur').value),
+        position: document.getElementById('position').value,
+        verticalMargin: parseInt(document.getElementById('verticalMargin').value),
+        align: document.getElementById('align').value,
+        horizontalPadding: parseInt(document.getElementById('horizontalPadding').value)
+    };
+    
     return {
-        style: {
-            fontSize: parseInt(document.getElementById('fontSize').value),
-            fontColor: document.getElementById('fontColor').value,
-            fontFamily: document.getElementById('fontFamily').value,
-            bold: document.getElementById('bold').checked,
-            italic: document.getElementById('italic').checked,
-            backgroundColor: document.getElementById('backgroundColor').value,
-            outlineColor: document.getElementById('outlineColor').value,
-            outlineWidth: parseInt(document.getElementById('outlineWidth').value),
-            shadowColor: document.getElementById('shadowColor').value,
-            shadowOffsetX: parseInt(document.getElementById('shadowOffsetX').value),
-            shadowOffsetY: parseInt(document.getElementById('shadowOffsetY').value),
-            shadowBlur: parseInt(document.getElementById('shadowBlur').value),
-            position: document.getElementById('position').value,
-            verticalMargin: parseInt(document.getElementById('verticalMargin').value)
-        },
+        style: s,
         timing: {
             offsetMs: parseInt(document.getElementById('offsetMs').value),
             speed: parseFloat(document.getElementById('speed').value)
@@ -260,65 +1256,333 @@ function gatherConfig() {
             forceEncoding: document.getElementById('forceEncoding').value || null
         },
         format: {
-            convertTo: document.getElementById('convertTo').value
-        }
+            convertTo: document.getElementById('convertTo').value,
+            stripFormatting: document.getElementById('stripFormatting').checked
+        },
+        customFonts: customFonts
     };
 }
 
-async function saveConfig() {
-    const cfg = gatherConfig();
-    try {
-        const res = await fetch('/api/config', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) });
-        if (res.ok) showToast('Configuration saved!');
-        else showToast('Failed to save configuration');
-    } catch { showToast('Failed to save configuration'); }
-}
-
-function resetConfig() { applyConfig(defaults); }
-
+// Update preview
 function updatePreview() {
     const cfg = gatherConfig();
     const s = cfg.style;
-    const el = document.getElementById('previewText');
+    const text1 = document.getElementById('previewText');
+    const text2 = document.getElementById('previewText2');
     const box = document.getElementById('previewBox');
-
-    el.style.fontSize = s.fontSize + '%';
-    el.style.color = s.fontColor;
-    el.style.fontFamily = s.fontFamily;
-    el.style.fontWeight = s.bold ? 'bold' : 'normal';
-    el.style.fontStyle = s.italic ? 'italic' : 'normal';
-    el.style.backgroundColor = s.backgroundColor;
-
+    
+    // Font styling
+    text1.style.fontFamily = s.fontFamily;
+    text2.style.fontFamily = s.fontFamily;
+    text1.style.fontSize = s.fontSize + '%';
+    text2.style.fontSize = s.fontSize + '%';
+    text1.style.color = s.fontColor;
+    text2.style.color = s.fontColor;
+    text1.style.fontWeight = s.bold ? 'bold' : 'normal';
+    text2.style.fontWeight = s.bold ? 'bold' : 'normal';
+    text1.style.fontStyle = s.italic ? 'italic' : 'normal';
+    text2.style.fontStyle = s.italic ? 'italic' : 'normal';
+    text1.style.letterSpacing = s.letterSpacing + 'px';
+    text2.style.letterSpacing = s.letterSpacing + 'px';
+    text1.style.lineHeight = s.lineHeight;
+    text2.style.lineHeight = s.lineHeight;
+    text1.style.textTransform = s.textTransform;
+    text2.style.textTransform = s.textTransform;
+    text1.style.opacity = s.opacity / 100;
+    text2.style.opacity = s.opacity / 100;
+    
+    // Background
+    text1.style.backgroundColor = s.backgroundColor;
+    text2.style.backgroundColor = s.backgroundColor;
+    text1.style.padding = `${s.horizontalPadding / 2}px ${s.horizontalPadding}px`;
+    text2.style.padding = `${s.horizontalPadding / 2}px ${s.horizontalPadding}px`;
+    text1.style.borderRadius = '4px';
+    text2.style.borderRadius = '4px';
+    
+    // Text shadow (outline + shadow combined)
     const shadows = [];
     if (s.outlineWidth > 0) {
         const c = s.outlineColor;
-        shadows.push(`${c} 0px 0px ${s.outlineWidth}px`, `${c} 0px 0px ${s.outlineWidth}px`, `${c} 0px 0px ${s.outlineWidth}px`, `${c} 0px 0px ${s.outlineWidth}px`);
+        const w = s.outlineWidth;
+        // Create outline effect with multiple shadows
+        for (let angle = 0; angle < 360; angle += 45) {
+            const rad = angle * Math.PI / 180;
+            const x = Math.round(Math.cos(rad) * w * 100) / 100;
+            const y = Math.round(Math.sin(rad) * w * 100) / 100;
+            shadows.push(`${c} ${x}px ${y}px 0`);
+        }
     }
-    if (s.shadowOffsetX || s.shadowOffsetY || s.shadowBlur) {
-        shadows.push(`${s.shadowColor} ${s.shadowOffsetX}px ${s.shadowOffsetY}px ${s.shadowBlur}px`);
-    }
-    el.style.textShadow = shadows.length ? shadows.join(', ') : 'none';
-
-    box.style.justifyContent = s.position === 'top' ? 'flex-start' : s.position === 'middle' ? 'center' : 'flex-end';
-    box.style.paddingTop = s.position === 'top' ? s.verticalMargin + '%' : '40px';
-    box.style.paddingBottom = s.position === 'bottom' ? s.verticalMargin + '%' : '40px';
+    // Add drop shadow
+    shadows.push(`${s.shadowColor} ${s.shadowOffsetX}px ${s.shadowOffsetY}px ${s.shadowBlur}px`);
+    
+    text1.style.textShadow = shadows.join(', ');
+    text2.style.textShadow = shadows.join(', ');
+    
+    // Position
+    box.style.justifyContent = s.position.includes('top') ? 'flex-start' : 
+                                s.position.includes('middle') ? 'center' : 'flex-end';
+    box.style.alignItems = s.align === 'left' ? 'flex-start' : 
+                           s.align === 'right' ? 'flex-end' : 'center';
+    
+    const marginV = s.verticalMargin;
+    box.style.paddingTop = s.position.includes('top') ? marginV + '%' : '20px';
+    box.style.paddingBottom = s.position.includes('bottom') ? marginV + '%' : '20px';
+    box.style.paddingLeft = '20px';
+    box.style.paddingRight = '20px';
 }
 
-function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2500);
+// Background selector
+document.querySelectorAll('.bg-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+        document.querySelectorAll('.bg-option').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        const previewBox = document.getElementById('previewBox');
+        const bg = opt.dataset.bg;
+        const gradients = {
+            dark: 'linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%)',
+            movie: 'linear-gradient(135deg, #2a2a4e 0%, #1a1a3e 100%)',
+            action: 'linear-gradient(135deg, #3a1a1a 0%, #1a0a0a 100%)',
+            nature: 'linear-gradient(135deg, #1a3a1a 0%, #0a1a0a 100%)',
+            light: 'linear-gradient(135deg, #f0f0f0 0%, #d0d0d0 100%)'
+        };
+        previewBox.style.background = gradients[bg];
+        if (bg === 'light') {
+            document.getElementById('previewText').style.color = '#000';
+            document.getElementById('previewText2').style.color = '#000';
+        } else {
+            updatePreview();
+        }
+    });
+});
+
+// Animation toggle
+function toggleAnimation() {
+    document.getElementById('previewText').classList.toggle('animate');
+    document.getElementById('previewText2').classList.toggle('animate');
 }
 
-document.querySelectorAll('input, select').forEach(el => {
-    el.addEventListener('input', () => {
-        if (el.id === 'fontSize') document.getElementById('fontSizeVal').textContent = el.value + '%';
-        if (el.id === 'verticalMargin') document.getElementById('verticalMarginVal').textContent = el.value + '%';
+// Second line toggle
+function toggleSecondLine() {
+    const el = document.getElementById('previewText2');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// Color input sync
+function setupColorSync(colorId, textId) {
+    const color = document.getElementById(colorId);
+    const text = document.getElementById(textId);
+    
+    color.addEventListener('input', () => {
+        text.value = color.value;
+        updatePreview();
+    });
+    
+    text.addEventListener('input', () => {
+        const val = text.value;
+        if (val.startsWith('#') && val.length === 7) {
+            color.value = val;
+        }
+        updatePreview();
+    });
+}
+
+setupColorSync('fontColor', 'fontColorText');
+setupColorSync('backgroundColor', 'backgroundColorText');
+setupColorSync('outlineColor', 'outlineColorText');
+setupColorSync('shadowColor', 'shadowColorText');
+
+// Range value updates
+document.querySelectorAll('input[type="range"]').forEach(range => {
+    range.addEventListener('input', () => {
+        const valId = range.id + 'Val';
+        const valEl = document.getElementById(valId);
+        if (valEl) {
+            const suffix = range.id === 'fontSize' || range.id === 'opacity' || range.id === 'verticalMargin' ? '%' : 'px';
+            valEl.textContent = range.value + suffix;
+        }
         updatePreview();
     });
 });
 
+// Other inputs
+document.querySelectorAll('input:not([type="range"]):not([type="color"]), select').forEach(el => {
+    el.addEventListener('change', updatePreview);
+    el.addEventListener('input', updatePreview);
+});
+
+// Custom Font Upload
+const fontUpload = document.getElementById('fontUpload');
+const fontFileInput = document.getElementById('fontFileInput');
+
+fontUpload.addEventListener('click', () => fontFileInput.click());
+
+fontUpload.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    fontUpload.classList.add('dragover');
+});
+
+fontUpload.addEventListener('dragleave', () => {
+    fontUpload.classList.remove('dragover');
+});
+
+fontUpload.addEventListener('drop', (e) => {
+    e.preventDefault();
+    fontUpload.classList.remove('dragover');
+    handleFontFiles(e.dataTransfer.files);
+});
+
+fontFileInput.addEventListener('change', (e) => {
+    handleFontFiles(e.target.files);
+});
+
+async function handleFontFiles(files) {
+    for (const file of files) {
+        if (!file.name.match(/\.(ttf|otf|woff|woff2)$/i)) {
+            showToast('Only TTF, OTF, WOFF, WOFF2 files allowed', 'error');
+            continue;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+            showToast('Font file too large (max 10MB)', 'error');
+            continue;
+        }
+        
+        try {
+            const formData = new FormData();
+            formData.append('font', file);
+            
+            const res = await fetch('/api/upload-font', {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (res.ok) {
+                const result = await res.json();
+                customFonts.push({
+                    name: result.name,
+                    filename: result.filename,
+                    family: result.family
+                });
+                updateCustomFontList();
+                updateCustomFontOptions();
+                showToast(`Font "${result.name}" uploaded!`);
+            } else {
+                showToast('Font upload failed', 'error');
+            }
+        } catch (e) {
+            showToast('Font upload failed', 'error');
+        }
+    }
+}
+
+function updateCustomFontList() {
+    const list = document.getElementById('customFontList');
+    if (customFonts.length === 0) {
+        list.innerHTML = '<div style="color: var(--text-muted); text-align: center; padding: 20px;">No custom fonts uploaded yet</div>';
+        return;
+    }
+    
+    list.innerHTML = customFonts.map((font, index) => `
+        <div class="font-item">
+            <div class="font-info">
+                <span class="font-preview" style="font-family: '${font.family}'">Aa</span>
+                <div>
+                    <div class="font-name">${font.name}</div>
+                    <div class="font-meta">${font.filename}</div>
+                </div>
+            </div>
+            <button class="font-delete" onclick="deleteCustomFont(${index})" title="Remove font">🗑️</button>
+        </div>
+    `).join('');
+}
+
+function updateCustomFontOptions() {
+    const select = document.getElementById('fontFamily');
+    const optgroup = select.querySelector('optgroup[label="Custom Fonts"]');
+    
+    if (customFonts.length === 0) {
+        optgroup.innerHTML = '<option disabled>No custom fonts</option>';
+    } else {
+        optgroup.innerHTML = customFonts.map(font => 
+            `<option value="${font.family}">${font.name}</option>`
+        ).join('');
+    }
+}
+
+async function deleteCustomFont(index) {
+    const font = customFonts[index];
+    try {
+        const res = await fetch(`/api/delete-font?filename=${encodeURIComponent(font.filename)}`, {
+            method: 'DELETE'
+        });
+        
+        if (res.ok) {
+            customFonts.splice(index, 1);
+            updateCustomFontList();
+            updateCustomFontOptions();
+            showToast('Font deleted');
+        } else {
+            showToast('Failed to delete font', 'error');
+        }
+    } catch (e) {
+        showToast('Failed to delete font', 'error');
+    }
+}
+
+// Toast notifications
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = type === 'success' ? `✓ ${message}` : `✗ ${message}`;
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.classList.add('fade-out');
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// Save configuration
+async function saveConfig() {
+    const cfg = gatherConfig();
+    try {
+        const res = await fetch('/api/config', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cfg)
+        });
+        
+        if (res.ok) {
+            currentConfig = cfg;
+            showToast('Configuration saved successfully!');
+        } else {
+            showToast('Failed to save configuration', 'error');
+        }
+    } catch (e) {
+        showToast('Failed to save configuration', 'error');
+    }
+}
+
+// Reset configuration
+function resetConfig() {
+    if (confirm('Reset all settings to defaults?')) {
+        applyConfig(defaults);
+        showToast('Settings reset to defaults');
+    }
+}
+
+// Utility functions
+function rgbToHex(rgb) {
+    if (rgb.startsWith('#')) return rgb;
+    const match = rgb.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!match) return '#000000';
+    const r = parseInt(match[1]).toString(16).padStart(2, '0');
+    const g = parseInt(match[2]).toString(16).padStart(2, '0');
+    const b = parseInt(match[3]).toString(16).padStart(2, '0');
+    return `#${r}${g}${b}`;
+}
+
+// Initialize
 loadConfig();
 </script>
 </body>
